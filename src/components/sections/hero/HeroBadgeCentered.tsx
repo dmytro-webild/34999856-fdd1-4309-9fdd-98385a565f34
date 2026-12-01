@@ -24,14 +24,14 @@ type HeroBadgeCenteredProps = {
 };
 
 const DEFAULT_IMAGES: HeroImage[] = [
-  { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/web-agency-2/shot-1.webp", imageAlt: "Product screen on a laptop" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/portrait-fashionable-boy-filming-with-camcorder_23-2148184901.jpg", imageAlt: "Portrait of fashionable boy filming with a camcorder" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/neat-tidy-workspace-with-tablet-desk_23-2148592315.jpg", imageAlt: "Neat and tidy workspace with tablet on desk" },
-  { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/web-agency-2/shot-7.webp", imageAlt: "Dashboard on a screen" },
-  { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/web-agency-2/shot-8.webp", imageAlt: "Product page in a browser" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/web-agency-2/projectnew1.webp", imageAlt: "Project screens on a desk" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/web-agency-2/projectnew2.webp", imageAlt: "Website layout in close up" },
-  { imageSrc: "https://storage.googleapis.com/webild/default/templates/web-agency-2/projectnew3.webp", imageAlt: "Brand pages on a screen" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/woman-choosing-clothes-from-clothes-rack_1170-798.jpg", imageAlt: "Woman choosing clothes from clothes rack" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/top-view-individual-packing-vintage-suitcase_23-2148610427.jpg", imageAlt: "Top view individual packing vintage suitcase" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/african-american-woman-holding-laptop-asking-colleague-looking-clipboard-with-charts-advice-regarding-financial-data-busy-office-two-colleagues-analzying-market-share-brainstorming-ideas_482257-49103.jpg", imageAlt: "African american woman holding laptop asking colleague looking at clipboard with charts for advice regarding financial d" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/businessman-pointing-finger-digital-tablet-with-blank-screen_23-2147857261.jpg", imageAlt: "Businessman pointing finger on digital tablet with blank screen" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/side-view-pregnant-woman-arranging-box-home_23-2148765090.jpg", imageAlt: "Side view of pregnant woman arranging box at home" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/young-couple-shopping-supermarket_23-2148150037.jpg", imageAlt: "Young couple on shopping in supermarket" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/happy-woman-with-yellow-medical-mask_23-2148627119.jpg", imageAlt: "Happy woman with yellow medical mask" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/african-american-worker-with-disability-uses-airway-bill-numbers-tracking-info-software_482257-136162.jpg", imageAlt: "African american worker with disability uses airway bill numbers for tracking info on software" },
 ];
 
 const HeroBadgeCentered = ({
