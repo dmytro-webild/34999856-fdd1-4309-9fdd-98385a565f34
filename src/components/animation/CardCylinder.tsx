@@ -16,6 +16,10 @@ interface CardCylinderItem {
   alt?: string;
   title?: string;
   text?: string;
+  tag?: string;
+  buyPrice?: string;
+  sellsPrice?: string;
+  profit?: string;
 }
 
 interface CardCylinderProps {
@@ -124,6 +128,20 @@ const CardCylinder = ({
                 ) : item.src ? (
                   <Media src={item.src} alt={item.alt ?? ""} draggable={false} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                 ) : null}
+                {item.tag && (
+                  <div className="absolute bottom-2 inset-x-2 z-10 flex items-center justify-between rounded-lg bg-[#0c0d11]/90 backdrop-blur-md px-2.5 py-1.5 border border-white/15 shadow-xl text-[0.8em]">
+                    {item.tag.includes("·") ? (
+                      <>
+                        <span className="font-semibold text-white/95 truncate">{item.tag.split("·")[0].trim()}</span>
+                        <span className="ml-1.5 shrink-0 rounded bg-[#10b981]/20 border border-[#10b981]/40 px-1.5 py-0.5 font-mono text-[0.85em] font-extrabold text-[#10b981]">
+                          {item.tag.split("·")[1].trim()}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="font-semibold text-white/95 truncate">{item.tag}</span>
+                    )}
+                  </div>
+                )}
               </div>
               {(item.title || item.text) && (
                 <div className="flex min-h-0 flex-col gap-[0.35em] px-[0.68em] pt-[0.3em] pb-[0.68em]">

@@ -1,29 +1,67 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, useInView } from "motion/react";
-import { ArrowRight, TrendingUp, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, Search, CheckCircle2 } from "lucide-react";
+import CardCylinder from "@/components/animation/CardCylinder";
 
-type Button = { text: string; href: string };
+type Button = { text: string; href: string; onClick?: () => void };
 
 type HeroResaleProps = {
   badge?: { label?: string; text: string; href?: string };
   primaryButton?: Button;
   secondaryButton?: Button;
+  onOpenAuth?: () => void;
 };
 
-const TICKER_ITEMS = [
-  { name: "Nike Dunk Low Panda", bought: "$48", sells: "$118", profit: "+$56 profit", image: "photo://Nike Dunk Low Panda sneakers product shot" },
-  { name: "Carhartt Work Jacket", bought: "$32", sells: "$95", profit: "+$42 profit", image: "photo://Carhartt work jacket product shot" },
-  { name: "Vintage Levi's 501s", bought: "$18", sells: "$68", profit: "+$38 profit", image: "photo://vintage Levis 501s jeans product shot" },
-  { name: "Nintendo Switch OLED", bought: "$140", sells: "$245", profit: "+$75 profit", image: "photo://Nintendo Switch OLED console product shot" },
-  { name: "AirPods Pro Gen 2", bought: "$65", sells: "$140", profit: "+$52 profit", image: "photo://AirPods Pro wireless earbuds product shot" },
-  { name: "PSA 10 Charizard Card", bought: "$120", sells: "$280", profit: "+$125 profit", image: "photo://graded trading card PSA slab product shot" },
-  { name: "Canon AE-1 Film Camera", bought: "$45", sells: "$130", profit: "+$68 profit", image: "photo://vintage 35mm film camera product shot" },
+const CAROUSEL_ITEMS = [
+  {
+    src: "photo://Nike Dunk Low Panda sneakers product shot",
+    alt: "Nike Dunk Low Panda",
+    title: "Nike Dunk Low Panda",
+    tag: "$48 → $118 · +$56",
+  },
+  {
+    src: "photo://Carhartt Detroit workwear jacket product shot",
+    alt: "Carhartt Detroit jacket",
+    title: "Carhartt Detroit jacket",
+    tag: "$32 → $95 · +$42",
+  },
+  {
+    src: "photo://vintage Levis 501s denim jeans product shot",
+    alt: "Vintage Levi's 501s",
+    title: "Vintage Levi's 501s",
+    tag: "$18 → $68 · +$38",
+  },
+  {
+    src: "photo://Nintendo Switch OLED gaming console product shot",
+    alt: "Nintendo Switch OLED",
+    title: "Nintendo Switch OLED",
+    tag: "$140 → $245 · +$75",
+  },
+  {
+    src: "photo://AirPods Pro wireless earbuds product shot",
+    alt: "AirPods Pro",
+    title: "AirPods Pro",
+    tag: "$65 → $140 · +$52",
+  },
+  {
+    src: "photo://PSA graded Pokemon trading card slab product shot",
+    alt: "PSA graded card",
+    title: "PSA graded card",
+    tag: "$120 → $280 · +$125",
+  },
+  {
+    src: "photo://Canon AE-1 vintage 35mm film camera product shot",
+    alt: "Canon AE-1",
+    title: "Canon AE-1",
+    tag: "$45 → $130 · +$68",
+  },
 ];
 
 export default function HeroResale({
   badge = { label: "EARLY ACCESS", text: "6 profitable flips ready to analyze", href: "#calculator" },
   primaryButton = { text: "Start flipping", href: "#contact" },
   secondaryButton = { text: "How it works", href: "#how-it-works" },
+  onOpenAuth,
 }: HeroResaleProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -126,14 +164,14 @@ export default function HeroResale({
           </span>
         </motion.h1>
 
-        {/* Description */}
+        {/* Benefit subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
           className="mt-6 text-lg sm:text-xl text-[#9aa1ae] max-w-2xl leading-relaxed"
         >
-          Real sold prices, fees taken out, flaws priced in. Your best picks, ranked.
+          Only buy what sells. Real sold prices, fees taken out, flaws priced in.
         </motion.p>
 
         {/* Action Buttons */}
@@ -143,57 +181,20 @@ export default function HeroResale({
           transition={{ duration: 0.7, delay: 0.3 }}
           className="mt-8 flex flex-wrap items-center justify-center gap-4"
         >
-          <a
-            href={primaryButton.href}
-            className="btn-primary h-12 px-6 rounded-xl text-base font-semibold flex items-center gap-2 shadow-lg shadow-[#4f7dff]/25"
+          <button
+            type="button"
+            onClick={onOpenAuth}
+            className="btn-primary h-12 px-6 rounded-xl text-base font-semibold flex items-center gap-2 shadow-lg shadow-[#4f7dff]/25 cursor-pointer"
           >
             {primaryButton.text}
             <ArrowRight className="size-4" />
-          </a>
+          </button>
           <a
             href={secondaryButton.href}
             className="btn-secondary h-12 px-6 rounded-xl text-base font-medium flex items-center gap-2"
           >
             {secondaryButton.text}
           </a>
-        </motion.div>
-
-        {/* Ticker under hero */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-12 w-full max-w-5xl overflow-hidden py-3 bg-[#0c0d11]/80 backdrop-blur-md rounded-2xl border border-white/10"
-        >
-          <div className="flex items-center gap-2 px-4 mb-2 text-xs font-semibold uppercase tracking-wider text-[#9aa1ae]">
-            <Sparkles className="size-3.5 text-[#10b981]" />
-            <span>Example flips live stream</span>
-          </div>
-          <div className="relative w-full flex overflow-x-hidden">
-            <div className="animate-marquee flex items-center gap-6 whitespace-nowrap py-1">
-              {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-3 bg-[#13151b] px-3.5 py-1.5 rounded-xl border border-white/5 shadow-sm"
-                >
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="size-8 object-cover rounded-lg bg-black/40"
-                  />
-                  <div className="text-left leading-tight">
-                    <p className="text-xs font-medium text-white">{item.name}</p>
-                    <p className="text-[10px] text-[#9aa1ae]">
-                      Bought {item.bought} → Sells {item.sells}
-                    </p>
-                  </div>
-                  <span className="bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30 text-xs font-bold px-2 py-0.5 rounded-md">
-                    {item.profit}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
         </motion.div>
 
         {/* Floating 3D Tilting App Preview Dashboard Card */}
@@ -210,8 +211,8 @@ export default function HeroResale({
             {/* Top Bar / Header of Mock App */}
             <div className="flex items-center justify-between pb-6 border-b border-white/10">
               <div className="flex items-center gap-3">
-                <div className="flex size-9 items-center justify-center rounded-lg bg-[#111a33] text-[#4f7dff] border border-[#4f7dff]/30">
-                  <TrendingUp className="size-5" />
+                <div className="flex size-9 items-center justify-center rounded-lg bg-[#4f7dff] text-white shadow-md shadow-[#4f7dff]/30">
+                  <Search strokeWidth={2.5} className="size-5" />
                 </div>
                 <div className="text-left">
                   <h3 className="text-base font-bold text-white leading-none">FINDR Intelligence Dashboard</h3>
@@ -238,7 +239,7 @@ export default function HeroResale({
                 </span>
               </div>
 
-              {/* Deal Specs & Profit */}
+              {/* Deal Specs & Profit (Clean, no green box overlay) */}
               <div className="md:col-span-7 flex flex-col justify-center text-left space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#4f7dff] bg-[#111a33] px-2.5 py-1 rounded-md border border-[#4f7dff]/30">
@@ -262,16 +263,16 @@ export default function HeroResale({
                   </div>
                 </div>
 
-                {/* Big Green Profit Display */}
-                <div className="bg-[#10b981]/10 border border-[#10b981]/30 p-4 rounded-xl flex items-center justify-between">
+                {/* Clean profit display without green box overlay */}
+                <div className="pt-2 border-t border-white/10 flex items-center justify-between">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#10b981]">Net Profit (After Fees & Shipping)</p>
+                    <p className="text-xs font-medium uppercase tracking-wider text-[#9aa1ae]">Net Profit (After Fees & Shipping)</p>
                     <p className="text-3xl font-extrabold text-[#10b981] mt-0.5">
                       +${countProfit} profit
                     </p>
                   </div>
                   <div className="text-right hidden sm:block">
-                    <span className="text-xs text-[#10b981] bg-[#10b981]/20 px-2.5 py-1 rounded-lg font-bold">
+                    <span className="text-xs text-[#10b981] font-bold bg-[#10b981]/15 px-2.5 py-1 rounded-md border border-[#10b981]/20">
                       +116% ROI
                     </span>
                   </div>
@@ -280,6 +281,25 @@ export default function HeroResale({
             </div>
           </div>
         </motion.div>
+
+        {/* 3D Moving Product Carousel (`CardCylinder`) under the hero */}
+        <div className="mt-16 w-full relative">
+          <div className="mb-6 flex flex-col items-center">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#4f7dff] bg-[#111a33] px-3 py-1 rounded-full border border-[#4f7dff]/30">
+              Live Secondhand Comps
+            </span>
+            <p className="mt-2 text-sm text-[#9aa1ae]">
+              Every deal ranked by how fast it sells and how much you keep.
+            </p>
+          </div>
+          <CardCylinder
+            items={CAROUSEL_ITEMS}
+            count={14}
+            duration={50}
+            speedOnScroll={true}
+            cardClassName="rounded-2xl bg-[#0c0d11] border border-white/10 shadow-xl"
+          />
+        </div>
       </div>
     </section>
   );
