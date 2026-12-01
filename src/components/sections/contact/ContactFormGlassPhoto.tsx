@@ -30,8 +30,8 @@ const ContactFormGlassPhoto = ({
   successText = "Welcome to early access! Check your inbox for your dashboard setup link.",
   sendingText = "Requesting early access...",
   errorText = "Could not register email, please try again.",
-  imageSrc = "photo://graded trading card PSA slab product shot",
-  imageAlt = "Graded trading card resale item",
+  imageSrc = "https://images.pexels.com/photos/1029757/pexels-photo-1029757.jpeg?auto=compress&w=1200",
+  imageAlt = "graded trading card PSA slab product shot",
   className,
 }: ContactFormGlassPhotoProps) => {
   const id = useId();
