@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { introSignal } from "@/components/kit/introSignal";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
-import { Sparkle, type LucideIcon } from "lucide-react";
+import { Search, type LucideIcon } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import useMenuDialog from "@/components/kit/useMenuDialog";
@@ -11,7 +11,7 @@ import useMenuDialog from "@/components/kit/useMenuDialog";
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type NavItem = { name: string; href: string };
-type Button = { text: string; href: string };
+type Button = { text: string; href?: string; onClick?: () => void };
 
 type NavbarHairlineProps = {
   brand?: string;
@@ -20,25 +20,30 @@ type NavbarHairlineProps = {
   navItems?: NavItem[];
   textLink?: Button;
   primaryButton?: Button;
+  secondaryButton?: Button;
+  onOpenAuth?: (mode: "signup" | "login") => void;
   menuText?: string;
   closeText?: string;
   className?: string;
 };
 
 const DEFAULT_ITEMS: NavItem[] = [
-  { name: "Features", href: "#features" },
-  { name: "Use cases", href: "#product" },
+  { name: "How it works", href: "#how-it-works text" },
+  { name: "Profit Calculator", href: "#calculator" },
+  { name: "Flaws Priced In", href: "#flaws text" },
+  { name: "Portfolio", href: "#portfolio" },
   { name: "Pricing", href: "#pricing" },
   { name: "FAQ", href: "#faq" },
 ];
 
 const NavbarHairline = ({
-  brand = "Northlane",
+  brand = "FINDR",
   logoSrc,
-  logoIcon: LogoIcon = Sparkle,
+  logoIcon: LogoIcon = Search,
   navItems = DEFAULT_ITEMS,
-  textLink,
-  primaryButton = { text: "Start free", href: "#pricing" },
+  primaryButton = { text: "Start flipping" },
+  secondaryButton = { text: "Log in" },
+  onOpenAuth,
   menuText = "Menu",
   closeText = "Close",
   className,
@@ -62,22 +67,22 @@ const NavbarHairline = ({
         ref={navRef}
         aria-label="Main"
         className={cn(
-          "fixed inset-x-0 top-0 z-50 h-16 border-b border-transparent transition-[opacity,background-color,border-color] duration-700 data-[scrolled=true]:border-foreground/[0.08] data-[scrolled=true]:bg-background/55 data-[scrolled=true]:backdrop-blur-[16px]",
+          "fixed inset-x-0 top-0 z-50 h-16 border-b border-transparent transition-[opacity,background-color,border-color] duration-700 data-[scrolled=true]:border-foreground/[0.08] data-[scrolled=true]:bg-background/80 data-[scrolled=true]:backdrop-blur-[16px]",
           !shown && "opacity-0",
-          open && "border-foreground/[0.08] bg-background/55 backdrop-blur-[16px]",
+          open && "border-foreground/[0.08] bg-background/80 backdrop-blur-[16px]",
           className,
         )}
       >
         <div className="mx-auto flex h-full w-[var(--container)] items-center justify-between gap-4">
-          <a href="#" className="flex min-w-0 shrink-0 items-center gap-2 lg:flex-1">
+          <a href="/" className="flex min-w-0 shrink-0 items-center gap-2.5 lg:flex-1">
             {logoSrc ? (
               <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-7 w-auto max-w-[9rem] object-contain" />
             ) : (
               <>
-                <div className="flex size-6 shrink-0 items-center justify-center rounded-[0.375rem] bg-[#4f7dff] text-white">
-                  <LogoIcon aria-hidden="true" strokeWidth={2} className="size-3.5" />
+                <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#4f7dff] text-white shadow-md shadow-[#4f7dff]/20">
+                  <LogoIcon aria-hidden="true" strokeWidth={2.5} className="size-4" />
                 </div>
-                <p className="truncate py-0.5 text-[length:var(--text-body-lg)] font-bold leading-[1.2] tracking-[-0.02em]">{brand}</p>
+                <p className="truncate py-0.5 text-[length:var(--text-body-lg)] font-bold leading-[1.2] tracking-tight">{brand}</p>
               </>
             )}
           </a>
@@ -94,22 +99,24 @@ const NavbarHairline = ({
             </ul>
           )}
 
-          <div className="flex shrink-0 items-center justify-end gap-4 lg:flex-1">
-            {textLink && (
-              <a href={textLink.href} className="hidden whitespace-nowrap text-[length:var(--text-small)] leading-none text-foreground/85 transition-colors duration-300 hover:text-foreground md:block">
-                {textLink.text}
-              </a>
+          <div className="flex shrink-0 items-center justify-end gap-3 lg:flex-1">
+            {secondaryButton && (
+              <button
+                type="button"
+                onClick={() => onOpenAuth ? onOpenAuth("login") : null}
+                className="hidden h-10 items-center rounded-[var(--radius-button)] px-4 text-xs font-semibold text-foreground/90 hover:text-white transition-colors md:inline-flex cursor-pointer"
+              >
+                {secondaryButton.text}
+              </button>
             )}
             {primaryButton && (
-              <a
-                href={primaryButton.href}
-                className={cn(
-                  "hidden h-10 items-center rounded-[var(--radius-button)] px-4 text-[length:var(--text-small)] md:inline-flex",
-                  primaryButton.text === "Start flipping" ? "btn-primary" : "btn-secondary"
-                )}
+              <button
+                type="button"
+                onClick={() => onOpenAuth ? onOpenAuth("signup") : null}
+                className="hidden h-10 items-center rounded-[var(--radius-button)] px-4 text-xs font-bold btn-primary md:inline-flex cursor-pointer shadow-md shadow-[#4f7dff]/20"
               >
                 {primaryButton.text}
-              </a>
+              </button>
             )}
             <button
               type="button"
@@ -161,16 +168,30 @@ const NavbarHairline = ({
                   {item.name}
                 </a>
               ))}
-              <div className={cn("mt-3 flex flex-col gap-2", !textLink && "lg:hidden")}>
+              <div className="mt-3 flex flex-col gap-2">
                 {primaryButton && (
-                  <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary inline-flex h-11 w-full items-center px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)] lg:hidden">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpen(false);
+                      if (onOpenAuth) onOpenAuth("signup");
+                    }}
+                    className="btn-primary inline-flex h-11 w-full items-center justify-center px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)] font-bold"
+                  >
                     {primaryButton.text}
-                  </a>
+                  </button>
                 )}
-                {textLink && (
-                  <a href={textLink.href} onClick={() => setOpen(false)} className="btn-secondary inline-flex h-11 w-full items-center px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)]">
-                    {textLink.text}
-                  </a>
+                {secondaryButton && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpen(false);
+                      if (onOpenAuth) onOpenAuth("login");
+                    }}
+                    className="btn-secondary inline-flex h-11 w-full items-center justify-center px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)] font-semibold"
+                  >
+                    {secondaryButton.text}
+                  </button>
                 )}
               </div>
             </div>

@@ -1,6 +1,8 @@
+import { useOutletContext } from "react-router-dom";
 import HeroResale from "@/components/sections/hero/HeroResale";
 import SocialProofWordmarkGrid from "@/components/sections/social-proof/SocialProofWordmarkGrid";
 import HowItWorksSteps from "@/components/sections/about/HowItWorksSteps";
+import BuyWhatSells from "@/components/sections/about/BuyWhatSells";
 import ProfitCalculator from "@/components/sections/calculator/ProfitCalculator";
 import FlawsPricedIn from "@/components/sections/flaws/FlawsPricedIn";
 import WatchProfitGrow from "@/components/sections/portfolio/WatchProfitGrow";
@@ -11,7 +13,13 @@ import ContactFormGlassPhoto from "@/components/sections/contact/ContactFormGlas
 import LoaderStrandRing from "@/components/loaders/LoaderStrandRing";
 import { BarChart2, ShieldCheck, Tag, TrendingUp } from "lucide-react";
 
+interface OutletContextType {
+  onOpenAuth?: (mode?: "signup" | "login") => void;
+}
+
 export default function HomePage() {
+  const context = useOutletContext<OutletContextType>();
+
   return (
     <>
       <LoaderStrandRing
@@ -34,6 +42,7 @@ export default function HomePage() {
             text: "How it works",
             href: "#how-it-works"
           }}
+          onOpenAuth={() => context?.onOpenAuth?.("signup")}
         />
       </div>
 
@@ -45,6 +54,10 @@ export default function HomePage() {
 
       <div id="how-it-works" data-webild-section="HowItWorksSteps" data-webild-section-id="HowItWorksSteps-1" data-section="how-it-works">
         <HowItWorksSteps />
+      </div>
+
+      <div id="buy-sells" data-webild-section="BuyWhatSells" data-webild-section-id="BuyWhatSells-1" data-section="buy-sells">
+        <BuyWhatSells />
       </div>
 
       <div id="calculator" data-webild-section="ProfitCalculator" data-webild-section-id="ProfitCalculator-1" data-section="calculator">
@@ -148,8 +161,8 @@ export default function HomePage() {
           }}
           note="Free to start. No credit card required."
           successText="Welcome to early access! Check your email for your access link."
-          imageSrc="https://img.b2bpic.net/free-photo/person-home-working-late-night_23-2150064923.jpg"
-          imageAlt="Person at home working late at night"
+          imageSrc="https://img.b2bpic.net/free-photo/portrait-man-taking-photo-painting_23-2149705939.jpg"
+          imageAlt="Portrait of man taking photo of painting"
           sendingText="Requesting early access..."
           errorText="Could not register email, please try again."
         />
