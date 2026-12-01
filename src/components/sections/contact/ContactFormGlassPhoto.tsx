@@ -30,8 +30,8 @@ const ContactFormGlassPhoto = ({
   successText = "Welcome to early access! Check your inbox for your dashboard setup link.",
   sendingText = "Requesting early access...",
   errorText = "Could not register email, please try again.",
-  imageSrc = "https://images.pexels.com/photos/1029757/pexels-photo-1029757.jpeg?auto=compress&w=1200",
-  imageAlt = "graded trading card PSA slab product shot",
+  imageSrc = "https://img.b2bpic.net/free-photo/flat-lay-woman-style-accessories-red-knitted-sweater-checkered-shirt-denim-jeans-black-leather-boots-hat-autumn-fashion-trend-view-from-vintage-photo-camera-traveler-outfit_285396-5116.jpg",
+  imageAlt = "Flat lay of woman style and accessories, red knitted sweater, checkered shirt, denim jeans, black leather boots, hat, au",
   className,
 }: ContactFormGlassPhotoProps) => {
   const id = useId();
