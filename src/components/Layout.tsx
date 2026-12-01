@@ -13,11 +13,19 @@ export default function Layout() {
           navItems={[
             {
               name: "How it works",
-              href: "#about"
+              href: "#how-it-works"
             },
             {
-              name: "Comps data",
-              href: "#logos"
+              name: "Profit Calculator",
+              href: "#calculator"
+            },
+            {
+              name: "Flaws Priced In",
+              href: "#flaws"
+            },
+            {
+              name: "Portfolio",
+              href: "#portfolio"
             },
             {
               name: "Pricing",
@@ -52,7 +60,7 @@ export default function Layout() {
                 },
                 {
                   label: "How it works",
-                  href: "#about"
+                  href: "#how-it-works"
                 },
                 {
                   label: "Pricing",

@@ -69,21 +69,21 @@ const NavbarHairline = ({
         )}
       >
         <div className="mx-auto flex h-full w-[var(--container)] items-center justify-between gap-4">
-          <a href="#" className="flex min-w-0 shrink-0 items-center gap-2 min-[94.5rem]:flex-1">
+          <a href="#" className="flex min-w-0 shrink-0 items-center gap-2 lg:flex-1">
             {logoSrc ? (
               <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-7 w-auto max-w-[9rem] object-contain" />
             ) : (
               <>
-                <div className="flex size-6 shrink-0 items-center justify-center rounded-[0.375rem] bg-foreground text-background">
+                <div className="flex size-6 shrink-0 items-center justify-center rounded-[0.375rem] bg-[#4f7dff] text-white">
                   <LogoIcon aria-hidden="true" strokeWidth={2} className="size-3.5" />
                 </div>
-                <p className="truncate py-0.5 text-[length:var(--text-body-lg)] font-medium leading-[1.2] tracking-[-0.02em]">{brand}</p>
+                <p className="truncate py-0.5 text-[length:var(--text-body-lg)] font-bold leading-[1.2] tracking-[-0.02em]">{brand}</p>
               </>
             )}
           </a>
 
           {navItems.length > 0 && (
-            <ul className="hidden items-center gap-6 min-[94.5rem]:flex">
+            <ul className="hidden items-center gap-6 md:flex">
               {navItems.map((item, i) => (
                 <li key={`${i}-${item.href}`}>
                   <a href={item.href} className="whitespace-nowrap text-[length:var(--text-small)] leading-none text-foreground/85 transition-colors duration-300 hover:text-foreground">
@@ -94,14 +94,20 @@ const NavbarHairline = ({
             </ul>
           )}
 
-          <div className="flex shrink-0 items-center justify-end gap-4 min-[94.5rem]:flex-1">
+          <div className="flex shrink-0 items-center justify-end gap-4 lg:flex-1">
             {textLink && (
-              <a href={textLink.href} className="hidden whitespace-nowrap text-[length:var(--text-small)] leading-none text-foreground/85 transition-colors duration-300 hover:text-foreground min-[94.5rem]:block">
+              <a href={textLink.href} className="hidden whitespace-nowrap text-[length:var(--text-small)] leading-none text-foreground/85 transition-colors duration-300 hover:text-foreground md:block">
                 {textLink.text}
               </a>
             )}
             {primaryButton && (
-              <a href={primaryButton.href} className="btn-secondary hidden h-11 items-center rounded-[var(--radius-button)] px-4 text-[length:var(--text-small)] lg:inline-flex">
+              <a
+                href={primaryButton.href}
+                className={cn(
+                  "hidden h-10 items-center rounded-[var(--radius-button)] px-4 text-[length:var(--text-small)] md:inline-flex",
+                  primaryButton.text === "Start flipping" ? "btn-primary" : "btn-secondary"
+                )}
+              >
                 {primaryButton.text}
               </a>
             )}
@@ -110,7 +116,7 @@ const NavbarHairline = ({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen((value) => !value)}
-              className="btn-secondary relative flex size-11 items-center justify-center rounded-[var(--radius-button)] min-[94.5rem]:hidden"
+              className="btn-secondary relative flex size-10 items-center justify-center rounded-[var(--radius-button)] md:hidden"
             >
               <div aria-hidden="true" className={cn("absolute h-px w-4 bg-current transition-transform duration-300", open ? "rotate-45" : "-translate-y-[0.1875rem]")} />
               <div aria-hidden="true" className={cn("absolute h-px w-4 bg-current transition-transform duration-300", open ? "-rotate-45" : "translate-y-[0.1875rem]")} />

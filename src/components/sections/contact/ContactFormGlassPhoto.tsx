@@ -5,16 +5,13 @@ import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
 import Media from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-type Labels = { firstName: string; lastName: string; email: string; company: string; message: string };
 
 type ContactFormGlassPhotoProps = {
   title?: string;
   titleMuted?: string;
-  labels?: Partial<Labels>;
-  placeholders?: Partial<Labels>;
   primaryButton?: { text: string };
   note?: string;
   successText?: string;
@@ -25,68 +22,108 @@ type ContactFormGlassPhotoProps = {
   className?: string;
 };
 
-const DEFAULT_LABELS: Labels = { firstName: "First name", lastName: "Last name", email: "Work email", company: "Company", message: "What should run first?" };
-const DEFAULT_PLACEHOLDERS: Labels = { firstName: "First name", lastName: "Last name", email: "you@email.com", company: "Your company", message: "Tell us how we can help." };
-
 const ContactFormGlassPhoto = ({
-  title = "Tell us the task,",
-  titleMuted = "we will show you the run.",
-  labels,
-  placeholders,
-  primaryButton = { text: "Send message" },
-  note = "We reply within one working day. Your details stay with us.",
-  successText = "Thanks. We will be in touch within one working day.",
-  sendingText = "Sending...",
-  errorText = "Not sent, please try again",
-  imageSrc = "https://images.pexels.com/photos/1029757/pexels-photo-1029757.jpeg?auto=compress&w=1200",
-  imageAlt = "",
+  title = "Start evaluating flips",
+  titleMuted = "with net profit data today.",
+  primaryButton = { text: "Get early access" },
+  note = "Free to start. No credit card required.",
+  successText = "Welcome to early access! Check your inbox for your dashboard setup link.",
+  sendingText = "Requesting early access...",
+  errorText = "Could not register email, please try again.",
+  imageSrc = "photo://graded trading card PSA slab product shot",
+  imageAlt = "Graded trading card resale item",
   className,
 }: ContactFormGlassPhotoProps) => {
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const form = useSiteForm(() => formRef.current?.reset());
-  const text = { ...DEFAULT_LABELS, ...labels };
-  const hint = { ...DEFAULT_PLACEHOLDERS, ...placeholders };
 
   return (
-    <section aria-label="Contact" className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section id="contact" aria-label="Sign Up" className={cn("relative py-[var(--section-space)] text-foreground bg-[#060709]", className)}>
       <div className="mx-auto w-[var(--container)]">
-        <TwoToneSweepTitle title={title} muted={titleMuted} className="text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium" />
-        <div className="mt-[clamp(2.5rem,4vw,4rem)] grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <TwoToneSweepTitle
+            title={title}
+            muted={titleMuted}
+            className="text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-bold text-center"
+          />
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 items-center max-w-5xl mx-auto">
+          {/* Sign Up Form (Email Only) */}
           <AppearOnScroll variant="fade" className="h-full">
-            <form ref={formRef} onSubmit={form.onSubmit} className="kit-card flex h-full flex-col gap-5 p-6 lg:p-8">
+            <form
+              ref={formRef}
+              onSubmit={form.onSubmit}
+              className="bg-[#0c0d11] rounded-2xl border border-white/10 flex h-full flex-col justify-between gap-6 p-6 sm:p-8 shadow-2xl backdrop-blur-xl"
+            >
               {form.honeypot}
-              <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor={`${id}-first`} className="text-[length:var(--text-small)] text-foreground">{text.firstName}</label>
-                  <input id={`${id}-first`} name="firstName" type="text" required autoComplete="given-name" placeholder={hint.firstName} className="kit-card h-11 w-full rounded-[var(--radius-button)] px-4 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40" />
+
+              <div className="space-y-4">
+                <span className="bg-[#111a33] text-[#93b1ff] border border-[#4f7dff]/30 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider inline-block">
+                  Limited Early Access
+                </span>
+
+                <h3 className="text-2xl font-bold text-white">Get instant access to FINDR</h3>
+
+                <p className="text-sm text-[#9aa1ae] leading-relaxed">
+                  Enter your email to receive early access instructions, market comp algorithms, and net profit calculators.
+                </p>
+
+                <div className="flex flex-col gap-2 pt-2">
+                  <label htmlFor={`${id}-email`} className="text-xs font-semibold text-white uppercase tracking-wider">
+                    Your Email Address
+                  </label>
+                  <input
+                    id={`${id}-email`}
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder="reseller@example.com"
+                    className="bg-[#13151b] border border-white/10 h-12 w-full rounded-xl px-4 text-white outline-none placeholder:text-[#5d6470] focus:border-[#4f7dff] focus:ring-1 focus:ring-[#4f7dff] transition-all"
+                  />
                 </div>
-                <div className="flex flex-col gap-2">
-                  <label htmlFor={`${id}-last`} className="text-[length:var(--text-small)] text-foreground">{text.lastName}</label>
-                  <input id={`${id}-last`} name="lastName" type="text" required autoComplete="family-name" placeholder={hint.lastName} className="kit-card h-11 w-full rounded-[var(--radius-button)] px-4 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40" />
-                </div>
               </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor={`${id}-email`} className="text-[length:var(--text-small)] text-foreground">{text.email}</label>
-                <input id={`${id}-email`} name="email" type="email" required autoComplete="email" placeholder={hint.email} className="kit-card h-11 w-full rounded-[var(--radius-button)] px-4 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40" />
+
+              <div className="space-y-3 pt-2">
+                <button
+                  type="submit"
+                  disabled={form.sent || form.sending}
+                  className="btn-secondary inline-flex h-12 w-full items-center justify-center px-6 rounded-xl text-base font-semibold"
+                >
+                  {form.sending ? sendingText : form.failed ? errorText : primaryButton.text}
+                  <ArrowRight className="size-4 ml-2" />
+                </button>
+
+                <p aria-live="polite" className="text-center text-xs text-[#9aa1ae]">
+                  {form.sent ? (
+                    <span className="text-[#10b981] font-bold">{successText}</span>
+                  ) : (
+                    <span className="flex items-center justify-center gap-1 text-[#9aa1ae]">
+                      <ShieldCheck className="size-3.5 text-[#10b981]" />
+                      {note}
+                    </span>
+                  )}
+                </p>
               </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor={`${id}-company`} className="text-[length:var(--text-small)] text-foreground">{text.company}</label>
-                <input id={`${id}-company`} name="company" type="text" autoComplete="organization" placeholder={hint.company} className="kit-card h-11 w-full rounded-[var(--radius-button)] px-4 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40" />
-              </div>
-              <div className="flex flex-1 flex-col gap-2">
-                <label htmlFor={`${id}-message`} className="text-[length:var(--text-small)] text-foreground">{text.message}</label>
-                <textarea id={`${id}-message`} name="message" rows={4} required placeholder={hint.message} className="kit-card min-h-[8rem] w-full flex-1 resize-none rounded-[var(--radius-button)] px-4 py-3 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40" />
-              </div>
-              <button type="submit" disabled={form.sent || form.sending} className="btn-primary inline-flex h-11 w-full items-center justify-center px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)]">
-                {form.sending ? sendingText : form.failed ? errorText : primaryButton.text}
-              </button>
-              <p aria-live="polite" className="text-center text-balance text-[length:var(--text-small)] text-muted-foreground">{form.sent ? successText : note}</p>
             </form>
           </AppearOnScroll>
+
+          {/* Resale Item Image */}
           <AppearOnScroll variant="fade" delay={0.08} className="h-full">
-            <div className="relative aspect-[4/3] h-full w-full overflow-hidden rounded-[var(--radius-image)] lg:aspect-auto">
-              <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full rounded-[var(--radius-image)] object-cover" />
+            <div className="relative aspect-[4/3] h-full w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0c0d11] p-3 shadow-xl">
+              <Media
+                src={imageSrc}
+                alt={imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full rounded-xl object-cover"
+              />
+              <div className="absolute bottom-6 left-6 right-6 bg-black/80 backdrop-blur-md p-4 rounded-xl border border-white/10 text-left">
+                <p className="text-xs text-[#10b981] font-bold uppercase tracking-wider">High ROI Resale Category</p>
+                <p className="text-sm font-semibold text-white mt-0.5">Collectibles, Trading Cards & Vintage Tech</p>
+              </div>
             </div>
           </AppearOnScroll>
         </div>
