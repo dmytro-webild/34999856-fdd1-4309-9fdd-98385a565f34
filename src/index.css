@@ -154,74 +154,52 @@
     gap: 0.5rem;
     border-radius: var(--radius-button);
     font-family: var(--font-body);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    transition:
-      color 0.45s var(--ease-out),
-      border-color 0.45s var(--ease-out);
-  }
-
-  .btn-primary::before,
-  .btn-secondary::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    z-index: -1;
-    border-radius: inherit;
-    clip-path: inset(100% 0 0 0 round 40% 40% 0 0);
-    transition: clip-path 0.6s var(--ease-out);
-  }
-
-  .btn-primary:hover::before,
-  .btn-secondary:hover::before,
-  .btn-primary:focus-visible::before,
-  .btn-secondary:focus-visible::before {
-    clip-path: inset(0 0 0 0 round 0);
+    transition: all 0.3s var(--ease-out);
   }
 
   .btn-primary {
-    background: var(--foreground);
-    color: var(--background);
-  }
-
-  .btn-primary::before {
-    background: var(--primary);
+    background: linear-gradient(180deg, #6d93ff 0%, #3d63f0 100%);
+    color: #ffffff;
+    border: 1px solid rgba(109, 147, 255, 0.5);
+    box-shadow: 0 4px 20px -2px rgba(79, 125, 255, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
   }
 
   .btn-primary:hover,
   .btn-primary:focus-visible {
-    color: var(--primary-foreground);
+    box-shadow: 0 6px 24px -2px rgba(79, 125, 255, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
     outline: none;
   }
 
   .btn-secondary {
-    background: color-mix(in srgb, var(--background) 40%, transparent);
-    color: var(--secondary-foreground);
-    border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
-  }
-
-  .btn-secondary::before {
-    background: var(--foreground);
+    background: rgba(19, 21, 27, 0.6);
+    color: #f2f4f7;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   }
 
   .btn-secondary:hover,
   .btn-secondary:focus-visible {
-    color: var(--background);
-    border-color: var(--foreground);
+    background: rgba(26, 29, 37, 0.85);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    transform: translateY(-1px);
     outline: none;
   }
 
   .card {
-    background: color-mix(in srgb, var(--card) 68%, transparent);
-    border: 1px solid transparent;
+    background: #0c0d11;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow:
-      inset 0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent),
-      inset 0 1px 0 0 color-mix(in srgb, var(--foreground) 8%, transparent);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+      0 10px 30px -10px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(20px) saturate(130%);
     -webkit-backdrop-filter: blur(20px) saturate(130%);
   }

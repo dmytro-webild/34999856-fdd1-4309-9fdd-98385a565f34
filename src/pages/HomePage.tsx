@@ -1,159 +1,66 @@
-import HeroBadgeCentered from "@/components/sections/hero/HeroBadgeCentered";
-import AboutCompareLists from "@/components/sections/about/AboutCompareLists";
-import PricingHairlineCards from "@/components/sections/pricing/PricingHairlineCards";
-import TestimonialLogoCarousel from "@/components/sections/testimonial/TestimonialLogoCarousel";
+import HeroResale from "@/components/sections/hero/HeroResale";
 import SocialProofWordmarkGrid from "@/components/sections/social-proof/SocialProofWordmarkGrid";
+import HowItWorksSteps from "@/components/sections/about/HowItWorksSteps";
+import ProfitCalculator from "@/components/sections/calculator/ProfitCalculator";
+import FlawsPricedIn from "@/components/sections/flaws/FlawsPricedIn";
+import WatchProfitGrow from "@/components/sections/portfolio/WatchProfitGrow";
+import PricingEarlyAccess from "@/components/sections/pricing/PricingEarlyAccess";
+import TestimonialLogoCarousel from "@/components/sections/testimonial/TestimonialLogoCarousel";
 import FaqCardGrid from "@/components/sections/faq/FaqCardGrid";
 import ContactFormGlassPhoto from "@/components/sections/contact/ContactFormGlassPhoto";
-import StrandField from "@/components/kit/StrandField";
 import LoaderStrandRing from "@/components/loaders/LoaderStrandRing";
-import { BarChart2, Grid, Layers, Package, Radio, ShieldCheck, ShoppingBag, Tag, TrendingUp, Zap } from "lucide-react";
+import { BarChart2, ShieldCheck, Tag, TrendingUp } from "lucide-react";
 
 export default function HomePage() {
   return (
     <>
-      <StrandField
-
-      />
-
       <LoaderStrandRing
         brand="FINDR"
         introDelay={1.4}
       />
 
-      <div id="hero" data-webild-section="HeroBadgeCentered" data-webild-section-id="HeroBadgeCentered-1" data-section="hero">
-        <HeroBadgeCentered
-          introDelay={1.4}
+      <div id="hero" data-webild-section="HeroResale" data-webild-section-id="HeroResale-1" data-section="hero">
+        <HeroResale
           badge={{
-            label: "NEW",
+            label: "EARLY ACCESS",
             text: "6 profitable flips ready to analyze",
-            href: "#about"
+            href: "#calculator"
           }}
-          title="Find the flips that make money."
-          description="Real sold prices, fees taken out, flaws priced in. Your best picks, ranked."
           primaryButton={{
             text: "Start flipping",
             href: "#contact"
           }}
           secondaryButton={{
             text: "How it works",
-            href: "#about"
+            href: "#how-it-works"
           }}
-          images={[
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/gym-composition-with-sport-elements_23-2147915651.jpg",
-              imageAlt: "sneakers with apple and phone"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/bottom-shoes-isolated-black-background_169016-52853.jpg",
-              imageAlt: "soles of work boots"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/arrangement-finances-elements-with-empty-smartphone_23-2148793741.jpg",
-              imageAlt: "piggy bank and coins on desk"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/graphic-hand-with-city-background_1134-296.jpg",
-              imageAlt: "hand holding graph over city"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-office-desk-with-growth-chart-hands_23-2148780613.jpg",
-              imageAlt: "hands pointing at growth charts"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/birth-rate-fertility-concept_23-2148760994.jpg",
-              imageAlt: "paper bar graph on teal"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/young-strained-delivery-woman-with-curly-hair-wearing-blue-polo-shirt-cap-with-boxes-looking-surprised-isolated-green-background_141793-20241.jpg",
-              imageAlt: "Young over strained delivery woman with curly hair wearing blue polo shirt and cap with boxes looking surprised over isolated green background"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/lovely-woman-packing-things_23-2147758676.jpg",
-              imageAlt: "Lovely woman packing things"
-            }
-          ]}
         />
       </div>
 
-      <div id="about" data-webild-section="AboutCompareLists" data-webild-section-id="AboutCompareLists-1" data-section="about">
-        <AboutCompareLists
-          tag="Resale Intelligence"
-          title="Built for active resellers."
-          titleMuted="Net profit over asking prices."
-          otherTitle="Manual flipping"
-          otherItems={[
-            "Relying on inflated listing prices",
-            "Calculating marketplace fees by hand",
-            "Ignoring hidden shipping and damage costs",
-            "Guessing profit margins before buying",
-            "Tracking inventory across endless spreadsheets"
-          ]}
-          brandName="FINDR"
-          brandIcon={TrendingUp}
-          items={[
-            "Real completed sales data instantly",
-            "Automatic fee and shipping deductions",
-            "Flaw damage subtracted before purchase",
-            "Instant net profit calculations",
-            "Automated sales and profit tracking"
-          ]}
+      <div id="logos" data-webild-section="SocialProofWordmarkGrid" data-webild-section-id="SocialProofWordmarkGrid-1" data-section="logos">
+        <SocialProofWordmarkGrid
+          title="Sell smarter on the platforms you already use"
         />
       </div>
 
-      <div id="pricing" data-webild-section="PricingHairlineCards" data-webild-section-id="PricingHairlineCards-1" data-section="pricing">
-        <PricingHairlineCards
-          tag="Flexible plans"
-          title="Know your net profit"
-          titleMuted="before buying items."
-          primaryButton={{
-            text: "Start flipping",
-            href: "#contact"
-          }}
-          items={[
-            {
-              title: "Starter",
-              price: "$19",
-              unit: "per month",
-              description: "Essential market comps and net profit calculations for weekend flippers.",
-              features: [
-                "Real completed sales comps",
-                "Net profit margin breakdown",
-                "Up to 50 saved listings",
-                "Basic flaw damage estimates",
-                "Email support"
-              ]
-            },
-            {
-              title: "Pro",
-              price: "$49",
-              unit: "per month",
-              description: "Full resale intelligence with real-time alerts and complete fee deductions.",
-              features: [
-                "Everything in Starter",
-                "Unlimited market comp searches",
-                "Instant underpriced item alerts",
-                "Automated platform fee calculation",
-                "Inventory revenue tracker",
-                "Priority support"
-              ]
-            },
-            {
-              title: "Power",
-              price: "$99",
-              unit: "per month",
-              description: "Advanced analytics and bulk tracking for high-volume full-time flippers.",
-              features: [
-                "Everything in Pro",
-                "Multi-category market trends",
-                "Bulk inventory profit tracking",
-                "Advanced damage cost modeling",
-                "Custom watchlist filters",
-                "Dedicated support"
-              ]
-            }
-          ]}
-        />
+      <div id="how-it-works" data-webild-section="HowItWorksSteps" data-webild-section-id="HowItWorksSteps-1" data-section="how-it-works">
+        <HowItWorksSteps />
+      </div>
+
+      <div id="calculator" data-webild-section="ProfitCalculator" data-webild-section-id="ProfitCalculator-1" data-section="calculator">
+        <ProfitCalculator />
+      </div>
+
+      <div id="flaws" data-webild-section="FlawsPricedIn" data-webild-section-id="FlawsPricedIn-1" data-section="flaws">
+        <FlawsPricedIn />
+      </div>
+
+      <div id="portfolio" data-webild-section="WatchProfitGrow" data-webild-section-id="WatchProfitGrow-1" data-section="portfolio">
+        <WatchProfitGrow />
+      </div>
+
+      <div id="pricing" data-webild-section="PricingEarlyAccess" data-webild-section-id="PricingEarlyAccess-1" data-section="pricing">
+        <PricingEarlyAccess />
       </div>
 
       <div id="testimonial" data-webild-section="TestimonialLogoCarousel" data-webild-section-id="TestimonialLogoCarousel-1" data-section="testimonial">
@@ -162,21 +69,21 @@ export default function HomePage() {
           title="Trusted by high-volume"
           titleMuted="flippers."
           secondaryButton={{
-            text: "View plans",
+            text: "Get early access",
             href: "#pricing"
           }}
           testimonials={[
             {
               quote: "FINDR automatically factors in marketplace fees and shipping costs so I stopped buying items with thin margins.",
               name: "Nathan Henderson",
-              role: "Vintage Clothing Flipper",
+              role: "Vintage Apparel Reseller",
               company: "VintageVault",
               icon: Tag
             },
             {
               quote: "Comparing real completed sales instead of asking prices saved me from overpaying on rare video game consoles.",
               name: "Hannah Kelly",
-              role: "Sneaker Reseller",
+              role: "Sneaker & Electronics Flipper",
               company: "KicksCo",
               icon: TrendingUp
             },
@@ -188,55 +95,11 @@ export default function HomePage() {
               icon: ShieldCheck
             },
             {
-              quote: "Tracking profits across 142 flips was seamless. FINDR helps me spot true market comps in seconds.",
+              quote: "Tracking profits across 42 flips was seamless. FINDR helps me spot true market comps in seconds.",
               name: "Holly Shaw",
-              role: "Collectibles Dealer",
+              role: "Collectibles & Card Dealer",
               company: "RetroLook",
               icon: BarChart2
-            }
-          ]}
-          labels={{
-            previous: "Previous",
-            next: "Next"
-          }}
-        />
-      </div>
-
-      <div id="logos" data-webild-section="SocialProofWordmarkGrid" data-webild-section-id="SocialProofWordmarkGrid-1" data-section="logos">
-        <SocialProofWordmarkGrid
-          title="Cross-platform market comps"
-          items={[
-            {
-              name: "eBay",
-              icon: ShoppingBag
-            },
-            {
-              name: "StockX",
-              icon: TrendingUp
-            },
-            {
-              name: "Grailed",
-              icon: Tag
-            },
-            {
-              name: "GOAT",
-              icon: Zap
-            },
-            {
-              name: "Depop",
-              icon: Layers
-            },
-            {
-              name: "Poshmark",
-              icon: Package
-            },
-            {
-              name: "Mercari",
-              icon: Grid
-            },
-            {
-              name: "Whatnot",
-              icon: Radio
             }
           ]}
         />
@@ -254,7 +117,7 @@ export default function HomePage() {
             },
             {
               title: "How are marketplace fees and flaw damage calculated?",
-              description: " our calculator automatically deducts platform seller fees, estimated shipping rates, and condition flaw penalties before displaying your true ROI."
+              description: "Our calculator automatically deducts platform seller fees (13.25%), estimated shipping rates, and condition flaw penalties before displaying your true ROI."
             },
             {
               title: "Can I filter listings by specific sizes?",
@@ -269,8 +132,8 @@ export default function HomePage() {
               description: "Log your completed sale price in FINDR to record net margin, update your total metrics, and watch your portfolio profit grow."
             },
             {
-              title: "Can I browse items before creating an account?",
-              description: "Visitors can look around the feed, but saving items to watchlists, running deep analysis, and tracking flips requires signing up."
+              title: "Is FINDR free during early access?",
+              description: "Yes. During early access beta, all market comps, flaw calculation algorithms, and portfolio tracking tools are 100% free with no credit card required."
             }
           ]}
         />
@@ -280,29 +143,15 @@ export default function HomePage() {
         <ContactFormGlassPhoto
           title="Start evaluating flips"
           titleMuted="with net profit data today."
-          labels={{
-            firstName: "First name",
-            lastName: "Last name",
-            email: "Email address",
-            company: "Flipping niche",
-            message: "What items do you flip?"
-          }}
-          placeholders={{
-            firstName: "Nathan",
-            lastName: "Henderson",
-            email: "support@findr.app",
-            company: "Sneakers & Apparel",
-            message: "Tell us your main resale categories."
-          }}
           primaryButton={{
-            text: "Create account"
+            text: "Get early access"
           }}
-          note="Free trial included. No credit card required to get started."
-          successText="Account created! Check your email to start evaluating flips."
-          imageSrc="https://img.b2bpic.net/free-photo/courier-doing-jobs-logistics_23-2149229177.jpg"
-          imageAlt="Courier doing jobs logistics"
-          sendingText="Creating account..."
-          errorText="Could not create account, please try again"
+          note="Free to start. No credit card required."
+          successText="Welcome to early access! Check your email for your access link."
+          imageSrc="https://img.b2bpic.net/free-photo/person-home-working-late-night_23-2150064923.jpg"
+          imageAlt="Person at home working late at night"
+          sendingText="Requesting early access..."
+          errorText="Could not register email, please try again."
         />
       </div>
     </>

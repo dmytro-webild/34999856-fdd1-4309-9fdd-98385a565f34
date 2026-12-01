@@ -25,8 +25,8 @@ type HeroBadgeCenteredProps = {
 
 const DEFAULT_IMAGES: HeroImage[] = [
   { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/web-agency-2/shot-1.webp", imageAlt: "Product screen on a laptop" },
-  { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/web-agency-2/shot-3.webp", imageAlt: "Website page on a display" },
-  { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/web-agency-2/shot-4.webp", imageAlt: "App screens side by side" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/portrait-fashionable-boy-filming-with-camcorder_23-2148184901.jpg", imageAlt: "Portrait of fashionable boy filming with a camcorder" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/neat-tidy-workspace-with-tablet-desk_23-2148592315.jpg", imageAlt: "Neat and tidy workspace with tablet on desk" },
   { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/web-agency-2/shot-7.webp", imageAlt: "Dashboard on a screen" },
   { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/default/templates/web-agency-2/shot-8.webp", imageAlt: "Product page in a browser" },
   { imageSrc: "https://storage.googleapis.com/webild/default/templates/web-agency-2/projectnew1.webp", imageAlt: "Project screens on a desk" },
