@@ -148,8 +148,8 @@ export default function HomePage() {
           }}
           note="Free to start. No credit card required."
           successText="Welcome to early access! Check your email for your access link."
-          imageSrc="photo://graded trading card PSA slab product shot"
-          imageAlt="Graded trading card PSA slab"
+          imageSrc="https://img.b2bpic.net/free-photo/gym-composition-with-sport-elements_23-2147915651.jpg"
+          imageAlt="graded trading card PSA slab product shot"
           sendingText="Requesting early access..."
           errorText="Could not register email, please try again."
         />
