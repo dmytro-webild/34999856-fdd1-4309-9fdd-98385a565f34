@@ -26,9 +26,9 @@ type HeroBadgeCenteredProps = {
 const DEFAULT_IMAGES: HeroImage[] = [
   { imageSrc: "photo://Nike Dunk Low Panda sneakers product shot", imageAlt: "Nike Dunk Low Panda sneakers" },
   { imageSrc: "photo://Carhartt Detroit workwear jacket product shot", imageAlt: "Carhartt Detroit jacket" },
-  { imageSrc: "photo://vintage Levis 501s denim jeans product shot", imageAlt: "Vintage Levi's 501s" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/woman-choosing-clothes-from-clothes-rack_1170-798.jpg", imageAlt: "Vintage Levi's 501s" },
   { imageSrc: "photo://Nintendo Switch OLED gaming console product shot", imageAlt: "Nintendo Switch OLED" },
-  { imageSrc: "photo://AirPods Pro wireless earbuds product shot", imageAlt: "AirPods Pro" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/woman-choosing-clothes-from-clothes-rack_1170-798.jpg", imageAlt: "AirPods Pro wireless earbuds product shot" },
   { imageSrc: "photo://PSA graded Pokemon Charizard trading card slab product shot", imageAlt: "PSA graded card" },
   { imageSrc: "photo://Canon AE-1 vintage 35mm film camera product shot", imageAlt: "Canon AE-1 camera" },
 ];
