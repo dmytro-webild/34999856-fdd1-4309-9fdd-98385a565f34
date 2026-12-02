@@ -68,8 +68,8 @@ export default function ExponentialProfitChart({
       { title: "Nike Dunk Low Panda (Size 10.5)", photo: "photo://Nike Dunk Low Panda sneakers product shot", buy: 48, sell: 118 },
       { title: "Carhartt Detroit Work Jacket", photo: "photo://Carhartt Detroit workwear jacket product shot", buy: 95, sell: 165 },
       { title: "Nintendo Switch OLED Edition", photo: "photo://Nintendo Switch OLED gaming console product shot", buy: 180, sell: 285 },
-      { title: "Vintage Levi's 501s Denim", photo: "photo://vintage Levis 501s denim jeans product shot", buy: 25, sell: 78 },
-      { title: "AirPods Pro Gen 2", photo: "photo://AirPods Pro wireless earbuds product shot", buy: 65, sell: 140 },
+      { title: "Vintage Levi's 501s Denim", photo: "https://img.b2bpic.net/free-photo/spring-wardrobe-switch-flat-lay_23-2150264151.jpg", buy: 25, sell: 78 },
+      { title: "AirPods Pro Gen 2", photo: "https://img.b2bpic.net/free-photo/wireless-inear-headphones-with-case-pink-background-flat-lay_169016-23020.jpg", buy: 65, sell: 140 },
       { title: "Canon AE-1 35mm Film Camera", photo: "photo://Canon AE-1 vintage 35mm film camera product shot", buy: 45, sell: 130 },
       { title: "PSA 10 Charizard Holo Slab", photo: "photo://PSA graded Pokemon Charizard trading card slab product shot", buy: 120, sell: 310 },
     ];
