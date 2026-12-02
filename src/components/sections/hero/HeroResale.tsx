@@ -245,7 +245,7 @@ export default function HeroResale({
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#4f7dff] bg-[#111a33] px-2.5 py-1 rounded-md border border-[#4f7dff]/30">
                     High ROI Deal
                   </span>
-                  <span className="text-xs text-[#9aa1ae]">Market: eBay & StockX Comps</span>
+                  <span className="text-xs text-[#9aa1ae]">Market: Exclusive eBay Sold Comps</span>
                 </div>
 
                 <h4 className="text-xl font-bold text-white">Nike Dunk Low "Panda" (2023)</h4>

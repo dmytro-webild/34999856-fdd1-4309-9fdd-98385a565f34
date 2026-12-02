@@ -85,7 +85,7 @@ export default function BuyWhatSells() {
               <p className="text-xs font-semibold uppercase tracking-wider text-[#9aa1ae]">Sell-through rate</p>
               <h3 className="text-3xl font-extrabold text-white mt-1">84%</h3>
               <p className="text-xs text-[#9aa1ae] mt-2">
-                Nike Dunk Low Panda maintains an 84% sell-through within 14 days across eBay & StockX.
+                Nike Dunk Low Panda maintains an 84% sell-through within 14 days on eBay.
               </p>
             </div>
           </motion.div>

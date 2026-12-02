@@ -48,7 +48,7 @@ export default function HomePage() {
 
       <div id="logos" data-webild-section="SocialProofWordmarkGrid" data-webild-section-id="SocialProofWordmarkGrid-1" data-section="logos">
         <SocialProofWordmarkGrid
-          title="Sell smarter on the platforms you already use"
+          title="Market intelligence powered exclusively by eBay marketplace data"
         />
       </div>
 

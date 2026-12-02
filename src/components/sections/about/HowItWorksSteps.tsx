@@ -6,7 +6,7 @@ const STEPS = [
     number: "01",
     icon: Search,
     title: "Find Underpriced Listings",
-    description: "FINDR constantly scans eBay, Depop, Grailed, Mercari, and Poshmark for listings priced significantly below real completed sales comps.",
+    description: "FINDR constantly scans eBay's 1.9+ billion active and completed sold listings in real-time for items priced significantly below market sales comps.",
     highlight: "Comps based on actual sold history",
   },
   {
