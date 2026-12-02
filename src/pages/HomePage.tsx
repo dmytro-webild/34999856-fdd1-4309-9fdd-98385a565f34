@@ -161,7 +161,7 @@ export default function HomePage() {
           }}
           note="Free to start. No credit card required."
           successText="Welcome to early access! Check your email for your access link."
-          imageSrc="https://img.b2bpic.net/free-photo/portrait-man-taking-photo-painting_23-2149705939.jpg"
+          imageSrc="photo://reseller scanning vintage item with smartphone camera"
           imageAlt="Portrait of man taking photo of painting"
           sendingText="Requesting early access..."
           errorText="Could not register email, please try again."

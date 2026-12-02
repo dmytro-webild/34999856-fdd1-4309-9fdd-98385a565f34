@@ -24,14 +24,13 @@ type HeroBadgeCenteredProps = {
 };
 
 const DEFAULT_IMAGES: HeroImage[] = [
-  { imageSrc: "https://img.b2bpic.net/free-photo/woman-choosing-clothes-from-clothes-rack_1170-798.jpg", imageAlt: "Woman choosing clothes from clothes rack" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/top-view-individual-packing-vintage-suitcase_23-2148610427.jpg", imageAlt: "Top view individual packing vintage suitcase" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/african-american-woman-holding-laptop-asking-colleague-looking-clipboard-with-charts-advice-regarding-financial-data-busy-office-two-colleagues-analzying-market-share-brainstorming-ideas_482257-49103.jpg", imageAlt: "African american woman holding laptop asking colleague looking at clipboard with charts for advice regarding financial d" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/businessman-pointing-finger-digital-tablet-with-blank-screen_23-2147857261.jpg", imageAlt: "Businessman pointing finger on digital tablet with blank screen" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/side-view-pregnant-woman-arranging-box-home_23-2148765090.jpg", imageAlt: "Side view of pregnant woman arranging box at home" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/young-couple-shopping-supermarket_23-2148150037.jpg", imageAlt: "Young couple on shopping in supermarket" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/happy-woman-with-yellow-medical-mask_23-2148627119.jpg", imageAlt: "Happy woman with yellow medical mask" },
-  { imageSrc: "https://img.b2bpic.net/free-photo/african-american-worker-with-disability-uses-airway-bill-numbers-tracking-info-software_482257-136162.jpg", imageAlt: "African american worker with disability uses airway bill numbers for tracking info on software" },
+  { imageSrc: "photo://Nike Dunk Low Panda sneakers product shot", imageAlt: "Nike Dunk Low Panda sneakers" },
+  { imageSrc: "photo://Carhartt Detroit workwear jacket product shot", imageAlt: "Carhartt Detroit jacket" },
+  { imageSrc: "photo://vintage Levis 501s denim jeans product shot", imageAlt: "Vintage Levi's 501s" },
+  { imageSrc: "photo://Nintendo Switch OLED gaming console product shot", imageAlt: "Nintendo Switch OLED" },
+  { imageSrc: "photo://AirPods Pro wireless earbuds product shot", imageAlt: "AirPods Pro" },
+  { imageSrc: "photo://PSA graded Pokemon Charizard trading card slab product shot", imageAlt: "PSA graded card" },
+  { imageSrc: "photo://Canon AE-1 vintage 35mm film camera product shot", imageAlt: "Canon AE-1 camera" },
 ];
 
 const HeroBadgeCentered = ({
