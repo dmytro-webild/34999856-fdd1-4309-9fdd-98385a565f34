@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import Tilt3DCard from "@/components/ui/Tilt3DCard";
 import {
   TrendingUp,
   Award,
@@ -200,81 +201,84 @@ export default function DashboardView({ onNavigateTab, onOpenSell }: DashboardVi
       {/* Top Grid: #1 Pick Spotlight + Live Community Notification Feed */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* #1 Pick Spotlight Card (7 cols) */}
-        <div className="lg:col-span-7 rounded-2xl bg-[#0c0d11] border border-white/10 p-6 sm:p-7 shadow-2xl flex flex-col justify-between relative overflow-hidden group">
-          {/* Subtle Top-Right Ambient Glow */}
-          <div className="absolute top-0 right-0 size-48 bg-[#4f7dff]/10 blur-3xl pointer-events-none rounded-full" />
+        <Tilt3DCard maxTilt={8} glowColor="green" depth={12} className="lg:col-span-7 rounded-2xl">
+          <div className="rounded-2xl bg-[#0c0d11] border border-white/10 p-6 sm:p-7 shadow-2xl flex flex-col justify-between relative overflow-hidden group h-full">
+            {/* Subtle Top-Right Ambient Glow */}
+            <div className="absolute top-0 right-0 size-48 bg-[#4f7dff]/10 blur-3xl pointer-events-none rounded-full" />
 
-          <div className="space-y-4 relative z-10">
-            {/* Header Badge */}
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#10b981] bg-[#10b981]/15 border border-[#10b981]/30 px-3 py-1 rounded-full">
-                <Award className="size-4" />
-                #1 PICK SPOTLIGHT FLIP
-              </span>
-              <span className="text-xs text-[#9aa1ae] flex items-center gap-1">
-                <Clock className="size-3.5" /> Updated 10m ago
-              </span>
-            </div>
-
-            {/* Product Highlight Layout */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 pt-2">
-              <div className="relative shrink-0">
-                <img
-                  src="photo://Nike Dunk Low Panda sneakers product shot"
-                  alt="Nike Dunk Low Panda"
-                  className="size-28 sm:size-32 object-cover rounded-2xl border border-white/10 bg-[#13151b] shadow-xl group-hover:scale-105 transition-transform duration-300"
-                />
-                <span className="absolute bottom-2 right-2 bg-[#060709]/90 text-white text-[10px] font-mono px-2 py-0.5 rounded border border-white/20">
-                  Size 10.5
+            <div className="space-y-4 relative z-10">
+              {/* Header Badge */}
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#10b981] bg-[#10b981]/15 border border-[#10b981]/30 px-3 py-1 rounded-full">
+                  <Award className="size-4" />
+                  #1 PICK SPOTLIGHT FLIP
+                </span>
+                <span className="text-xs text-[#9aa1ae] flex items-center gap-1">
+                  <Clock className="size-3.5" /> Updated 10m ago
                 </span>
               </div>
 
-              <div className="space-y-2 flex-1">
-                <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">
-                  Nike Dunk Low "Panda" (2023)
-                </h3>
-                <p className="text-xs text-[#9aa1ae] leading-relaxed">
-                  Verified eBay completed sales show steady velocity. High liquidity sneaker with 140+ pairs sold this week.
-                </p>
+              {/* Product Highlight Layout */}
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 pt-2">
+                <div className="relative shrink-0">
+                  <img
+                    src="photo://Nike Dunk Low Panda sneakers product shot"
+                    alt="Nike Dunk Low Panda"
+                    className="size-28 sm:size-32 object-cover rounded-2xl border border-white/10 bg-[#13151b] shadow-xl group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <span className="absolute bottom-2 right-2 bg-[#060709]/90 text-white text-[10px] font-mono px-2 py-0.5 rounded border border-white/20">
+                    Size 10.5
+                  </span>
+                </div>
 
-                {/* Pricing Pills */}
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <div className="bg-[#13151b] px-3 py-1.5 rounded-lg border border-white/5">
-                    <span className="text-[10px] text-[#9aa1ae] block">Buy Price</span>
-                    <span className="text-sm font-bold text-white">$48.00</span>
-                  </div>
-                  <div className="bg-[#13151b] px-3 py-1.5 rounded-lg border border-white/5">
-                    <span className="text-[10px] text-[#9aa1ae] block">Sold Avg</span>
-                    <span className="text-sm font-bold text-white">$118.00</span>
-                  </div>
-                  <div className="bg-[#10b981]/15 border border-[#10b981]/30 px-3 py-1.5 rounded-lg">
-                    <span className="text-[10px] text-[#10b981] font-semibold block">Net Profit</span>
-                    <span className="text-sm font-extrabold text-[#10b981]">+$56.40</span>
+                <div className="space-y-2 flex-1">
+                  <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">
+                    Nike Dunk Low "Panda" (2023)
+                  </h3>
+                  <p className="text-xs text-[#9aa1ae] leading-relaxed">
+                    Verified eBay completed sales show steady velocity. High liquidity sneaker with 140+ pairs sold this week.
+                  </p>
+
+                  {/* Pricing Pills */}
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <div className="bg-[#13151b] px-3 py-1.5 rounded-lg border border-white/5">
+                      <span className="text-[10px] text-[#9aa1ae] block">Buy Price</span>
+                      <span className="text-sm font-bold text-white">$48.00</span>
+                    </div>
+                    <div className="bg-[#13151b] px-3 py-1.5 rounded-lg border border-white/5">
+                      <span className="text-[10px] text-[#9aa1ae] block">Sold Avg</span>
+                      <span className="text-sm font-bold text-white">$118.00</span>
+                    </div>
+                    <div className="bg-[#10b981]/15 border border-[#10b981]/30 px-3 py-1.5 rounded-lg">
+                      <span className="text-[10px] text-[#10b981] font-semibold block">Net Profit</span>
+                      <span className="text-sm font-extrabold text-[#10b981]">+$56.40</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Action Footer */}
-          <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between relative z-10">
-            <div className="flex items-center gap-4 text-xs text-[#9aa1ae]">
-              <span>ROI: <strong className="text-white font-bold">+117.5%</strong></span>
-              <span>Speed: <strong className="text-white font-bold">~4 days</strong></span>
+            {/* Action Footer */}
+            <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between relative z-10">
+              <div className="flex items-center gap-4 text-xs text-[#9aa1ae]">
+                <span>ROI: <strong className="text-white font-bold">+117.5%</strong></span>
+                <span>Speed: <strong className="text-white font-bold">~4 days</strong></span>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigateTab("scanner")}
+                className="bg-[#4f7dff] hover:bg-[#6d93ff] text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-[#4f7dff]/25 transition-all hover:scale-105"
+              >
+                <span>Scan Comps</span>
+                <ArrowUpRight className="size-4" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigateTab("scanner")}
-              className="btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-[#4f7dff]/25"
-            >
-              <span>Scan Comps</span>
-              <ArrowUpRight className="size-4" />
-            </button>
           </div>
-        </div>
+        </Tilt3DCard>
 
         {/* Real-time Notification Feed (5 cols) */}
-        <div className="lg:col-span-5 rounded-2xl bg-[#0c0d11] border border-white/10 p-5 sm:p-6 shadow-2xl flex flex-col justify-between">
+        <Tilt3DCard maxTilt={8} glowColor="blue" depth={12} className="lg:col-span-5 rounded-2xl">
+          <div className="rounded-2xl bg-[#0c0d11] border border-white/10 p-5 sm:p-6 shadow-2xl flex flex-col justify-between h-full">
           <div className="space-y-4">
             {/* Header with Pulse & Trigger button */}
             <div className="flex items-center justify-between">
@@ -344,25 +348,28 @@ export default function DashboardView({ onNavigateTab, onOpenSell }: DashboardVi
             </span>
           </div>
         </div>
+        </Tilt3DCard>
       </div>
 
       {/* Interactive Profit Tools: Profit per flip & Flips per month Sliders */}
-      <div className="rounded-2xl bg-[#0c0d11] border border-white/10 p-6 sm:p-8 shadow-2xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <Calculator className="size-5 text-[#4f7dff]" />
-              <h2 className="text-xl sm:text-2xl font-bold text-white">
-                Flipping Income Calculator
-              </h2>
+      <Tilt3DCard maxTilt={4} glowColor="green" depth={8} className="rounded-2xl">
+        <div className="rounded-2xl bg-[#0c0d11] border border-white/10 p-6 sm:p-8 shadow-2xl space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <Calculator className="size-5 text-[#4f7dff]" />
+                <h2 className="text-xl sm:text-2xl font-bold text-white">
+                  Flipping Income Calculator
+                </h2>
+              </div>
+              <p className="text-xs sm:text-sm text-[#9aa1ae] mt-1">
+                Adjust the sliders below to calculate your projected net monthly and annual income.
+              </p>
             </div>
-            <p className="text-xs sm:text-sm text-[#9aa1ae] mt-1">
-              Adjust the sliders below to calculate your projected net monthly and annual income.
-            </p>
-          </div>
           <span className="text-xs font-semibold text-[#93b1ff] bg-[#111a33] px-3 py-1 rounded-full border border-[#4f7dff]/30 self-start sm:self-auto">
             13.25% eBay fees pre-calculated
           </span>
+        </div>
         </div>
 
         {/* Sliders and Rolling Digit Result Grid */}
@@ -459,7 +466,7 @@ export default function DashboardView({ onNavigateTab, onOpenSell }: DashboardVi
             </div>
           </div>
         </div>
-      </div>
+      </Tilt3DCard>
     </div>
   );
 }

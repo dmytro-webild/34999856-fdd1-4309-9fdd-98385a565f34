@@ -11,6 +11,8 @@ import AccountView from "@/components/app/AccountView";
 import SellModal from "@/components/app/SellModal";
 import WatchlistModal, { type WatchlistItem } from "@/components/app/WatchlistModal";
 import MessagesModal from "@/components/app/MessagesModal";
+import ExponentialProfitChart, { type DailyPoint } from "@/components/app/ExponentialProfitChart";
+import Tilt3DCard from "@/components/ui/Tilt3DCard";
 import {
   TrendingUp,
   Award,
@@ -21,7 +23,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const TIME_RANGES = ["1M", "3M", "6M", "1Y", "All"];
+const TIME_RANGES = ["1W", "1M", "3M", "6M", "1Y", "All"];
 
 export default function AppPage() {
   const [activeTab, setActiveTab] = useState<AppTab>("dashboard");
@@ -53,6 +55,7 @@ export default function AppPage() {
 
   // Revenue view state
   const [timeRange, setTimeRange] = useState("3M");
+  const [scrubbedPoint, setScrubbedPoint] = useState<DailyPoint | null>(null);
   const [logForm, setLogForm] = useState({
     name: "",
     buyPrice: "",
@@ -161,7 +164,7 @@ export default function AppPage() {
               <div>
                 <h1 className="text-2xl sm:text-3xl font-bold text-white">Revenue & Portfolio</h1>
                 <p className="text-sm text-[#9aa1ae] mt-1">
-                  Track net profits, watch your portfolio grow, and log new sales live.
+                  Track net profits, watch your portfolio grow exponentially, and log new sales live.
                 </p>
               </div>
               <span className="hidden sm:inline-flex items-center gap-1.5 bg-[#10b981]/10 text-[#10b981] border border-[#10b981]/20 text-xs font-semibold px-3 py-1 rounded-full">
@@ -170,211 +173,213 @@ export default function AppPage() {
               </span>
             </div>
 
-            {/* Stock-App Profit Card & Line Chart */}
-            <div className="rounded-2xl bg-[#0c0d11] border border-white/10 p-6 sm:p-8 shadow-2xl space-y-6">
-              {/* Total Profit & Range Selectors */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#9aa1ae]">Total Portfolio Net Profit</p>
-                  <div className="flex items-baseline gap-3 mt-1">
-                    <h2 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">$4,850.00</h2>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#10b981] bg-[#10b981]/15 px-2.5 py-1 rounded-full border border-[#10b981]/30">
-                      <TrendingUp className="size-3.5" />
-                      +24.8% this month
-                    </span>
+            {/* Stock-App Profit Card & Exponential Line Chart */}
+            <Tilt3DCard maxTilt={4} glowColor="green" depth={8} className="rounded-2xl">
+              <div className="rounded-2xl bg-[#0c0d11] border border-white/10 p-6 sm:p-8 shadow-2xl space-y-6">
+                {/* Total Profit & Range Selectors */}
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#9aa1ae]">
+                      Total Portfolio Net Profit {scrubbedPoint ? `(${scrubbedPoint.date})` : ""}
+                    </p>
+                    <div className="flex items-baseline gap-3 mt-1">
+                      <h2 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight font-mono">
+                        ${(scrubbedPoint ? scrubbedPoint.portfolioValue : 4850.0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      </h2>
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#10b981] bg-[#10b981]/15 px-2.5 py-1 rounded-full border border-[#10b981]/30">
+                        <TrendingUp className="size-3.5" />
+                        {scrubbedPoint ? `+${scrubbedPoint.acceleration}% compound` : "+24.8% exponential growth"}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Range Selector Buttons */}
+                  <div className="flex items-center gap-1.5 bg-[#13151b] p-1.5 rounded-xl border border-white/10">
+                    {TIME_RANGES.map((range) => (
+                      <button
+                        key={range}
+                        type="button"
+                        onClick={() => {
+                          setTimeRange(range);
+                          setScrubbedPoint(null);
+                        }}
+                        className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                          timeRange === range
+                            ? "bg-[#10b981] text-[#060709] shadow-md font-bold"
+                            : "text-[#9aa1ae] hover:text-white"
+                        }`}
+                      >
+                        {range}
+                      </button>
+                    ))}
                   </div>
                 </div>
 
-                {/* Range Selector Buttons */}
-                <div className="flex items-center gap-1.5 bg-[#13151b] p-1.5 rounded-xl border border-white/10">
-                  {TIME_RANGES.map((range) => (
-                    <button
-                      key={range}
-                      type="button"
-                      onClick={() => setTimeRange(range)}
-                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                        timeRange === range
-                          ? "bg-[#10b981] text-[#060709] shadow-md"
-                          : "text-[#9aa1ae] hover:text-white"
-                      }`}
-                    >
-                      {range}
-                    </button>
-                  ))}
-                </div>
+                {/* Exponential Drag-to-Interact Profit Chart SVG */}
+                <ExponentialProfitChart
+                  timeRange={timeRange}
+                  onSelectPoint={(pt) => setScrubbedPoint(pt)}
+                />
               </div>
+            </Tilt3DCard>
 
-              {/* Green Line Chart SVG */}
-              <div className="relative w-full h-48 sm:h-64 pt-4">
-                <svg className="w-full h-full overflow-visible" viewBox="0 0 500 150" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#10b981" stopOpacity="0.35" />
-                      <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M0,130 Q75,110 150,90 T300,50 T450,20 L500,10 L500,150 L0,150 Z"
-                    fill="url(#chartGlow)"
-                  />
-                  <path
-                    d="M0,130 Q75,110 150,90 T300,50 T450,20 L500,10"
-                    fill="none"
-                    stroke="#10b981"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="500" cy="10" r="5" fill="#10b981" className="animate-ping" />
-                  <circle cx="500" cy="10" r="4" fill="#10b981" />
-                </svg>
-              </div>
-            </div>
-
-            {/* 4 Stat Cards */}
+            {/* 4 Stat Cards with 3D Tilt */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="rounded-xl bg-[#0c0d11] border border-white/10 p-4 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-[#9aa1ae]">Best Flip</span>
-                  <Award className="size-4 text-[#10b981]" />
+              <Tilt3DCard maxTilt={8} glowColor="green" depth={10} className="rounded-xl">
+                <div className="rounded-xl bg-[#0c0d11] border border-white/10 p-4 space-y-2 h-full">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-[#9aa1ae]">Best Flip</span>
+                    <Award className="size-4 text-[#10b981]" />
+                  </div>
+                  <p className="text-xl sm:text-2xl font-bold text-white">+$78.00</p>
+                  <p className="text-[11px] text-[#9aa1ae] truncate">Nike Dunk Panda</p>
                 </div>
-                <p className="text-xl sm:text-2xl font-bold text-white">+$78.00</p>
-                <p className="text-[11px] text-[#9aa1ae] truncate">Nike Dunk Panda</p>
-              </div>
+              </Tilt3DCard>
 
-              <div className="rounded-xl bg-[#0c0d11] border border-white/10 p-4 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-[#9aa1ae]">Revenue</span>
-                  <DollarSign className="size-4 text-[#4f7dff]" />
+              <Tilt3DCard maxTilt={8} glowColor="blue" depth={10} className="rounded-xl">
+                <div className="rounded-xl bg-[#0c0d11] border border-white/10 p-4 space-y-2 h-full">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-[#9aa1ae]">Gross Revenue</span>
+                    <DollarSign className="size-4 text-[#4f7dff]" />
+                  </div>
+                  <p className="text-xl sm:text-2xl font-bold text-white">$12,450</p>
+                  <p className="text-[11px] text-[#9aa1ae]">Gross sales total</p>
                 </div>
-                <p className="text-xl sm:text-2xl font-bold text-white">$12,450</p>
-                <p className="text-[11px] text-[#9aa1ae]">Gross sales total</p>
-              </div>
+              </Tilt3DCard>
 
-              <div className="rounded-xl bg-[#0c0d11] border border-white/10 p-4 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-[#9aa1ae]">Margin</span>
-                  <BarChart3 className="size-4 text-[#93b1ff]" />
+              <Tilt3DCard maxTilt={8} glowColor="blue" depth={10} className="rounded-xl">
+                <div className="rounded-xl bg-[#0c0d11] border border-white/10 p-4 space-y-2 h-full">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-[#9aa1ae]">Average Margin</span>
+                    <BarChart3 className="size-4 text-[#93b1ff]" />
+                  </div>
+                  <p className="text-xl sm:text-2xl font-bold text-white">42.5%</p>
+                  <p className="text-[11px] text-[#9aa1ae]">Net ROI average</p>
                 </div>
-                <p className="text-xl sm:text-2xl font-bold text-white">42.5%</p>
-                <p className="text-[11px] text-[#9aa1ae]">Net ROI average</p>
-              </div>
+              </Tilt3DCard>
 
-              <div className="rounded-xl bg-[#0c0d11] border border-white/10 p-4 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-[#9aa1ae]">Total Flips</span>
-                  <TrendingUp className="size-4 text-[#10b981]" />
+              <Tilt3DCard maxTilt={8} glowColor="green" depth={10} className="rounded-xl">
+                <div className="rounded-xl bg-[#0c0d11] border border-white/10 p-4 space-y-2 h-full">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-[#9aa1ae]">Total Flips</span>
+                    <TrendingUp className="size-4 text-[#10b981]" />
+                  </div>
+                  <p className="text-xl sm:text-2xl font-bold text-white">38 items</p>
+                  <p className="text-[11px] text-[#9aa1ae]">Completed deals</p>
                 </div>
-                <p className="text-xl sm:text-2xl font-bold text-white">38 items</p>
-                <p className="text-[11px] text-[#9aa1ae]">Completed deals</p>
-              </div>
+              </Tilt3DCard>
             </div>
 
             {/* "Log a Sale" Form Section */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-7 rounded-2xl bg-[#0c0d11] border border-white/10 p-6 sm:p-8 space-y-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                      <PlusCircle className="size-5 text-[#4f7dff]" />
-                      <span>Log a Sale</span>
-                    </h3>
-                    <p className="text-xs text-[#9aa1ae] mt-1">
-                      Record a completed deal to add to your total portfolio profit.
-                    </p>
-                  </div>
-                </div>
-
-                <form onSubmit={handleAddSale} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#9aa1ae] mb-1">
-                      Item Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Nike Dunk Low Panda"
-                      value={logForm.name}
-                      onChange={(e) => setLogForm({ ...logForm, name: e.target.value })}
-                      className="w-full h-11 px-4 rounded-xl bg-[#13151b] border border-white/10 text-white placeholder-[#5d6470] text-sm focus:outline-none focus:border-[#4f7dff]"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4">
+              <Tilt3DCard maxTilt={4} glowColor="blue" depth={10} className="lg:col-span-7 rounded-2xl">
+                <div className="rounded-2xl bg-[#0c0d11] border border-white/10 p-6 sm:p-8 space-y-6">
+                  <div className="flex items-center justify-between">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#9aa1ae] mb-1">
-                        Buy Price ($)
-                      </label>
-                      <input
-                        type="number"
-                        required
-                        placeholder="48.00"
-                        value={logForm.buyPrice}
-                        onChange={(e) => setLogForm({ ...logForm, buyPrice: e.target.value })}
-                        className="w-full h-11 px-4 rounded-xl bg-[#13151b] border border-white/10 text-white placeholder-[#5d6470] text-sm focus:outline-none focus:border-[#4f7dff]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#9aa1ae] mb-1">
-                        Sale Price ($)
-                      </label>
-                      <input
-                        type="number"
-                        required
-                        placeholder="118.00"
-                        value={logForm.sellPrice}
-                        onChange={(e) => setLogForm({ ...logForm, sellPrice: e.target.value })}
-                        className="w-full h-11 px-4 rounded-xl bg-[#13151b] border border-white/10 text-white placeholder-[#5d6470] text-sm focus:outline-none focus:border-[#4f7dff]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-[#111a33] border border-[#4f7dff]/30 flex items-center justify-between">
-                    <div>
-                      <p className="text-xs text-[#93b1ff] font-semibold">Live Calculated Net Profit</p>
-                      <p className="text-xs text-[#9aa1ae] mt-0.5">
-                        Deducted 13.25% fee (${feeNum.toFixed(2)}) + ${shipNum} ship
+                      <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                        <PlusCircle className="size-5 text-[#4f7dff]" />
+                        <span>Log a Sale</span>
+                      </h3>
+                      <p className="text-xs text-[#9aa1ae] mt-1">
+                        Record a completed deal to add to your total portfolio profit.
                       </p>
                     </div>
-                    <span className="text-2xl font-extrabold text-[#10b981]">
-                      +${liveProfit}
-                    </span>
                   </div>
 
-                  <button
-                    type="submit"
-                    className="w-full h-12 rounded-xl bg-[#4f7dff] hover:bg-[#6d93ff] text-white font-bold text-sm shadow-lg shadow-[#4f7dff]/25 transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <span>Save flip to portfolio</span>
-                    <ArrowRight className="size-4" />
-                  </button>
-                </form>
-              </div>
+                  <form onSubmit={handleAddSale} className="space-y-4">
+                    <div>
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#9aa1ae] mb-1">
+                        Item Name
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. Nike Dunk Low Panda"
+                        value={logForm.name}
+                        onChange={(e) => setLogForm({ ...logForm, name: e.target.value })}
+                        className="w-full h-11 px-4 rounded-xl bg-[#13151b] border border-white/10 text-white placeholder-[#5d6470] text-sm focus:outline-none focus:border-[#4f7dff]"
+                      />
+                    </div>
 
-              {/* Logged Sales List */}
-              <div className="lg:col-span-5 rounded-2xl bg-[#0c0d11] border border-white/10 p-6 sm:p-8 space-y-4">
-                <h3 className="text-lg font-bold text-white">Logged Sales</h3>
-                <div className="space-y-3">
-                  {salesList.map((sale) => (
-                    <div
-                      key={sale.id}
-                      className="p-3.5 rounded-xl bg-[#13151b] border border-white/5 flex items-center justify-between"
-                    >
-                      <div className="text-left">
-                        <p className="text-xs font-bold text-white">{sale.name}</p>
-                        <p className="text-[10px] text-[#9aa1ae]">
-                          Bought ${sale.buy} → Sold ${sale.sell}
-                        </p>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-[#9aa1ae] mb-1">
+                          Buy Price ($)
+                        </label>
+                        <input
+                          type="number"
+                          required
+                          placeholder="48.00"
+                          value={logForm.buyPrice}
+                          onChange={(e) => setLogForm({ ...logForm, buyPrice: e.target.value })}
+                          className="w-full h-11 px-4 rounded-xl bg-[#13151b] border border-white/10 text-white placeholder-[#5d6470] text-sm focus:outline-none focus:border-[#4f7dff]"
+                        />
                       </div>
-                      <div className="text-right">
-                        <span className="text-xs font-extrabold text-[#10b981]">
-                          +${sale.profit.toFixed(2)}
-                        </span>
-                        <p className="text-[10px] text-[#5d6470]">{sale.date}</p>
+                      <div>
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-[#9aa1ae] mb-1">
+                          Sale Price ($)
+                        </label>
+                        <input
+                          type="number"
+                          required
+                          placeholder="118.00"
+                          value={logForm.sellPrice}
+                          onChange={(e) => setLogForm({ ...logForm, sellPrice: e.target.value })}
+                          className="w-full h-11 px-4 rounded-xl bg-[#13151b] border border-white/10 text-white placeholder-[#5d6470] text-sm focus:outline-none focus:border-[#4f7dff]"
+                        />
                       </div>
                     </div>
-                  ))}
+
+                    <div className="p-4 rounded-xl bg-[#111a33] border border-[#4f7dff]/30 flex items-center justify-between">
+                      <div>
+                        <p className="text-xs text-[#93b1ff] font-semibold">Live Calculated Net Profit</p>
+                        <p className="text-xs text-[#9aa1ae] mt-0.5">
+                          Deducted 13.25% eBay fee (${feeNum.toFixed(2)}) + ${shipNum} ship
+                        </p>
+                      </div>
+                      <span className="text-2xl font-extrabold text-[#10b981]">
+                        +${liveProfit}
+                      </span>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full h-12 rounded-xl bg-[#4f7dff] hover:bg-[#6d93ff] text-white font-bold text-sm shadow-lg shadow-[#4f7dff]/25 transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01]"
+                    >
+                      <span>Save flip to portfolio</span>
+                      <ArrowRight className="size-4" />
+                    </button>
+                  </form>
                 </div>
-              </div>
+              </Tilt3DCard>
+
+              {/* Logged Sales List */}
+              <Tilt3DCard maxTilt={4} glowColor="green" depth={10} className="lg:col-span-5 rounded-2xl">
+                <div className="rounded-2xl bg-[#0c0d11] border border-white/10 p-6 sm:p-8 space-y-4 h-full">
+                  <h3 className="text-lg font-bold text-white">Logged Sales</h3>
+                  <div className="space-y-3">
+                    {salesList.map((sale) => (
+                      <div
+                        key={sale.id}
+                        className="p-3.5 rounded-xl bg-[#13151b] border border-white/5 flex items-center justify-between hover:border-white/20 transition-all"
+                      >
+                        <div className="text-left">
+                          <p className="text-xs font-bold text-white">{sale.name}</p>
+                          <p className="text-[10px] text-[#9aa1ae]">
+                            Bought ${sale.buy} → Sold ${sale.sell}
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <span className="text-xs font-extrabold text-[#10b981]">
+                            +${sale.profit.toFixed(2)}
+                          </span>
+                          <p className="text-[10px] text-[#5d6470]">{sale.date}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </Tilt3DCard>
             </div>
           </div>
         )}
