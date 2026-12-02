@@ -31,7 +31,7 @@ const ContactFormGlassPhoto = ({
   sendingText = "Requesting early access...",
   errorText = "Could not register email, please try again.",
   imageSrc = "https://img.b2bpic.net/free-photo/wooden-surface-with-small-shoes_23-2147630293.jpg",
-  imageAlt = "Wooden surface with small shoes",
+  imageAlt = "reseller inspecting shoes and apparel for resale",
   className,
 }: ContactFormGlassPhotoProps) => {
   const id = useId();
